@@ -1,111 +1,144 @@
-# Sankranthi Festival Sentiment Analysis
+# Sankranthi Sentiment Analysis – 2027
 
-An automated research project using Python, LangChain and Google Gemini to
-analyse cultural, business and harvesting sentiment for the Sankranti/Pongal
-season across Andhra Pradesh, Telangana, Tamil Nadu, Kerala and Karnataka.
+## 1. Project Overview
 
-## Features
+The Sankranthi Sentiment Analysis project focuses on analyzing cultural, business, and agricultural harvesting sentiments related to the Sankranthi/Pongal festival across South India.
 
-- Identifies relevant commercial and agricultural regions.
-- Uses Gemini with Google Search grounding for current research.
-- Investigates agriculture, market, weather, consumer and regional news sources.
-- Classifies cultural, business and harvesting sentiment.
-- Validates the final structure with Pydantic.
-- Saves a JSON report, research notes and response metadata.
-- Uses environment variables for API-key security.
+This project uses Artificial Intelligence to explore festival-related trends and expectations across five South Indian states.
 
-## Project structure
+## 2. Project Objectives
+
+- Analyze cultural sentiments associated with Sankranthi.
+- Understand business and shopping expectations.
+- Explore agricultural and harvesting-related sentiments.
+- Identify regional differences in festival expectations.
+- Generate a structured sentiment analysis report.
+
+## 3. Regions Covered
+
+- Andhra Pradesh
+- Telangana
+- Tamil Nadu
+- Karnataka
+- Kerala
+
+## 4. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| LangChain | AI application workflow |
+| Google Gemini AI | AI-powered analysis |
+| Pydantic | Data validation |
+| Python Dotenv | Environment configuration |
+| JSON | Report storage |
+
+## 5. Project Workflow
+
+1. Define festival research requirements.
+2. Prepare prompts for sentiment analysis.
+3. Connect Google Gemini AI using LangChain.
+4. Generate cultural, business, and harvesting insights.
+5. Validate structured responses using Pydantic.
+6. Save the generated report in JSON format.
+
+## 6. Project Structure
 
 ```text
 Sankranthi_Sentiment_Analysis/
+│
 ├── main.py
-├── prompts.py
 ├── models.py
+├── prompts.py
 ├── requirements.txt
+├── README.md
 ├── .env.example
 ├── .gitignore
-├── README.md
+│
 └── output/
-    └── .gitkeep
+    └── research_notes.txt
 ```
 
-## Requirements
+## 7. Installation and Setup
 
-- Python 3.10 or newer
-- Google AI Studio API key
-- Internet connection
+### Step 1: Clone the repository
 
-## Setup (Windows / VS Code)
+```bash
+git clone https://github.com/Kgayathri123/Sankranthi-Sentiment-Analysis.git
+```
 
-1. Extract or clone this repository.
-2. Open the project folder in VS Code.
-3. Create a virtual environment:
+### Step 2: Navigate to the project folder
 
-   ```bash
-   python -m venv .venv
-   ```
+```bash
+cd Sankranthi-Sentiment-Analysis
+```
 
-4. Activate it:
+### Step 3: Create a virtual environment
 
-   ```bash
-   .venv\Scripts\activate
-   ```
+```bash
+python -m venv .venv
+```
 
-5. Install dependencies:
+### Step 4: Activate the environment
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+For Windows PowerShell:
 
-6. Copy `.env.example` to `.env`.
-7. Add your Google AI Studio API key to `.env`:
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-   ```env
-   GOOGLE_API_KEY=your_actual_api_key
-   GEMINI_MODEL=gemini-2.5-flash
-   ```
+### Step 5: Install dependencies
 
-8. Run:
+```bash
+pip install -r requirements.txt
+```
 
-   ```bash
-   python main.py
-   ```
+### Step 6: Configure the API key
 
-## Generated files
+Create a `.env` file in the project directory.
 
-The program creates these files in `output/`:
+Add your Gemini API key:
 
-- `sankranthi_sentiment.json` — validated final report.
-- `research_notes.txt` — Gemini's grounded research response.
-- `grounding_metadata.json` — response metadata, where supplied by the API.
+```env
+GOOGLE_API_KEY=your_api_key_here
+GEMINI_MODEL=gemini-3.5-flash
+```
 
-## Research and evidence limitations
+Replace the placeholder with your actual API key. Never upload the `.env` file to GitHub.
 
-Google Search grounding lets Gemini search for and use web information, but it
-does not guarantee that every relevant website is accessed or that all claims
-are independently verified. Review the research notes and metadata, check
-source URLs and publication dates, and treat forecasts as forecasts rather
-than observed facts. The model is instructed to mark insufficient evidence
-instead of inventing data.
+### Step 7: Run the project
 
-Festival customs vary by state and region. Kerala's seasonal observances and
-Karnataka's regional harvest traditions should not be treated as identical to
-Andhra Pradesh, Telangana or Tamil Nadu.
+```bash
+python main.py
+```
 
-## Security
+## 8. Output
 
-- Never commit `.env` or publish your API key.
-- `.gitignore` excludes `.env`.
-- If a key is accidentally committed, revoke it in Google AI Studio and create
-  a new one.
-- Follow Google Gemini API terms, quotas and usage policies.
+The application generates a structured JSON report containing festival-related sentiment analysis.
 
-## LangChain APIs used
+The report focuses on:
 
-- `ChatGoogleGenerativeAI` for Gemini.
-- `bind_tools([{"google_search": {}}])` for Gemini Google Search grounding.
-- `with_structured_output(..., method="json_schema")` for Pydantic JSON output.
+- Cultural expectations
+- Business and shopping trends
+- Agricultural and harvesting sentiments
+- Regional festival insights
 
-Grounded research and structured-output generation are separate calls because
-Gemini native Google Search tools and constrained JSON output are handled in
-separate stages in this workflow.
+Generated files are stored in the `output/` directory.
+
+## 9. Future Enhancements
+
+- Develop an interactive Streamlit dashboard.
+- Add sentiment comparison charts.
+- Integrate additional research sources.
+- Expand the analysis to more Indian states.
+- Improve regional trend visualization.
+
+## 10. Author
+
+**Kadali Gayithri**
+
+B.Tech – Computer Science and Engineering
+
+## GitHub Repository
+
+https://github.com/Kgayathri123/Sankranthi-Sentiment-Analysis
